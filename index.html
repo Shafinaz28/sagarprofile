@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sagar R — Graphic Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0f;
+      --ink-2: #151517;
+      --surface: #1a1a1d;
+      --paper: #f3efe6;
+      --muted: #8f8b81;
+      --coral: #ff5a3c;
+      --ochre: #e8b23d;
+      --line: rgba(243, 239, 230, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: var(--coral);
+      color: var(--ink);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .display {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---------- crop mark corner ticks, the signature device ---------- */
+    .ticks {
+      position: relative;
+    }
+
+    .ticks::before,
+    .ticks::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--muted);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .ticks::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1px solid;
+      border-left: 1px solid;
+    }
+
+    .ticks::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1px solid;
+      border-right: 1px solid;
+    }
+
+    /* ---------- nav ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 5vw;
+      backdrop-filter: blur(10px);
+      background: rgba(13, 13, 15, 0.7);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo .chip {
+      width: 12px;
+      height: 12px;
+      background: var(--coral);
+      border-radius: 2px;
+    }
+
+    .logo span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 34px;
+      align-items: center;
+    }
+
+    nav a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color .25s;
+    }
+
+    nav a:hover {
+      color: var(--paper);
+    }
+
+    @media(max-width:720px) {
+      nav ul {
+        gap: 18px;
+      }
+
+      nav a {
+        font-size: 10px;
+      }
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px solid var(--coral);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar .initials {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 5vw 60px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media(max-width:860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-portrait {
+        order: -1;
+        max-width: 260px;
+        margin: 0 auto 12px;
+      }
+    }
+
+    .hero-portrait {
+      position: relative;
+      aspect-ratio: 4/5;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-portrait .frame-tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
+      color: var(--paper);
+      background: rgba(13, 13, 15, 0.55);
+      backdrop-filter: blur(4px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .hero-portrait.img-missing {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: repeating-linear-gradient(45deg, var(--ink-2), var(--ink-2) 10px, var(--surface) 10px, var(--surface) 20px);
+    }
+
+    .hero-portrait.img-missing img {
+      display: none;
+    }
+
+    .hero-portrait.img-missing::after {
+      content: "Add your photo";
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      color: var(--ochre);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero .eyebrow .rule {
+      width: 36px;
+      height: 1px;
+      background: var(--ochre);
+    }
+
+    .hero h1 {
+      font-size: clamp(3.2rem, 9vw, 7.6rem);
+      line-height: 0.88;
+      color: var(--paper);
+    }
+
+    .hero h1 .accent {
+      color: var(--coral);
+      -webkit-text-stroke: 0;
+    }
+
+    .hero .role {
+      margin-top: 26px;
+      font-size: clamp(1rem, 2.4vw, 1.4rem);
+      color: var(--muted);
+      max-width: 640px;
+      font-weight: 500;
+    }
+
+    .hero .role b {
+      color: var(--paper);
+      font-weight: 600;
+    }
+
+    .swatchbar {
+      display: flex;
+      gap: 8px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 34px;
+      left: 5vw;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scroll-cue .bar {
+      width: 1px;
+      height: 34px;
+      background: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue .bar::after {
+      content: "";
+      position: absolute;
+      top: -34px;
+      left: 0;
+      width: 100%;
+      height: 34px;
+      background: var(--coral);
+      animation: drip 1.8s ease-in-out infinite;
+    }
+
+    @keyframes drip {
+      50% {
+        top: 0;
+      }
+
+      100% {
+        top: 34px;
+      }
+    }
+
+    /* ---------- section shell ---------- */
+    section {
+      padding: 120px 5vw;
+      position: relative;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+      gap: 24px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 24px;
+    }
+
+    .section-head .label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--coral);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 360px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ---------- about ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 60px;
+    }
+
+    @media(max-width:800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-grid .copy p {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: #d8d3c6;
+      margin-bottom: 20px;
+    }
+
+    .about-grid .copy p:first-of-type {
+      font-size: 1.35rem;
+      color: var(--paper);
+    }
+
+    .toolwrap {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .toolwrap h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .tools {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tool {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .tool .badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .tool .badge.ps {
+      background: #001e36;
+      color: #31c5f4;
+    }
+
+    .tool .badge.ai {
+      background: #33150a;
+      color: #ff9a3c;
+    }
+
+    .tool .meta {
+      flex: 1;
+    }
+
+    .tool .meta .name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .tool .meta .lvl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+
+    .barwrap {
+      width: 100%;
+      height: 4px;
+      background: var(--line);
+      border-radius: 99px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      background: var(--coral);
+      border-radius: 99px;
+    }
+
+    /* ---------- services ---------- */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    @media(max-width:900px) {
+      .services {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:520px) {
+      .services {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .service {
+      background: var(--ink);
+      padding: 34px 26px;
+      transition: background .3s;
+    }
+
+    .service:hover {
+      background: var(--surface);
+    }
+
+    .service .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--coral);
+      margin-bottom: 18px;
+    }
+
+    .service h4 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .service p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ---------- portfolio ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    @media(max-width:920px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:560px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+
+    .card .art {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      display: block;
+      width: 100%;
+      object-fit: contain;
+
+    }
+
+    .card .caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 4px 4px;
+    }
+
+    .card .caption .title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .card .caption .spec {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: .04em;
+      margin-top: 3px;
+    }
+
+    .card.img-missing .art {
+      display: none;
+    }
+
+    .card.img-missing {
+      position: relative;
+    }
+
+    .card.img-missing::before {
+      content: "Add image";
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 4/5;
+      width: 100%;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: repeating-linear-gradient(45deg, var(--ink-2), var(--ink-2) 10px, var(--surface) 10px, var(--surface) 20px);
+    }
+
+    /* ---------- education & contact ---------- */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    @media(max-width:800px) {
+      .split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .edu-item {
+      display: flex;
+      gap: 18px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+    }
+
+    .edu-item .yr {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--ochre);
+      font-size: 12px;
+      width: 70px;
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+
+    .edu-item h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-item p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      padding: 38px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(155deg, var(--surface), var(--ink));
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .contact-row .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .contact-row .v {
+      font-size: 14px;
+      color: var(--paper);
+      font-weight: 500;
+    }
+
+    .contact-row .v.placeholder {
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    footer {
+      padding: 34px 5vw;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .mono {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .05em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="chip"></div><span>SAGAR&nbsp;R</span>
+    </div>
+    <div class="nav-right">
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="avatar" title="Sagar R">
+        <!-- Replace the line below with: <img src="your-photo.jpg" alt="Sagar R"> -->
+        <span class="initials">SR</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="eyebrow">
+          <div class="rule"></div>GRAPHIC DESIGNER · VISUAL STORYTELLER
+        </div>
+        <h1>SAGAR <span class="accent">R</span></h1>
+        <p class="role">I turn ideas into <b>posters, banners, and brand visuals</b> that catch the eye and stick in the
+          memory — built with a close eye for color, type, and layout.</p>
+        <div class="swatchbar">
+          <div class="swatch"><span class="dot" style="background:var(--coral)"></span>Branding</div>
+          <div class="swatch"><span class="dot" style="background:var(--ochre)"></span>Posters</div>
+          <div class="swatch"><span class="dot" style="background:#31c5f4"></span>Social Creatives</div>
+          <div class="swatch"><span class="dot" style="background:#8f8b81"></span>Banners</div>
+          <div class="swatch"><span class="dot" style="background:var(--paper)"></span>2 Years Experience</div>
+        </div>
+      </div>
+      <div class="hero-portrait" id="heroPortrait">
+        <img src="images/profile.jpg" alt="Sagar R"
+          onerror="this.closest('.hero-portrait').classList.add('img-missing')">
+        <div class="frame-tag">SAGAR R — DESIGNER</div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <div class="bar"></div>SCROLL
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <div><span class="label">01 · ABOUT</span>
+        <h2>Design, with intent.</h2>
+      </div>
+      <p>Every project starts with the same question: what does this need to say, and how do I say it clearly?</p>
+    </div>
+    <div class="about-grid">
+      <div class="copy">
+        <p>I'm a passionate and creative Graphic Designer with a strong eye for detail and visual storytelling. I
+          specialize in designs that communicate ideas effectively and leave a lasting impression.</p>
+        <p>With a keen understanding of colour, typography, and layout, I aim to deliver work that is both aesthetically
+          pleasing and meaningful — always learning new trends and tools so my output stays modern and relevant.</p>
+        <p>My goal is simple: help brands and businesses bring their vision to life through creative, professional
+          design solutions.</p>
+      </div>
+      <div class="toolwrap ticks">
+        <h3>Tools of the trade</h3>
+        <div class="tools">
+          <div class="tool">
+            <div class="badge ps">Ps</div>
+            <div class="meta">
+              <div class="name">Adobe Photoshop</div>
+              <div class="lvl">PHOTO EDITING · COMPOSITING</div>
+              <div class="barwrap">
+                <div class="bar" style="width:100%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="tool">
+            <div class="badge ai">Ai</div>
+            <div class="meta">
+              <div class="name">Adobe Illustrator</div>
+              <div class="lvl">VECTOR · BRAND SYSTEMS</div>
+              <div class="barwrap">
+                <div class="bar" style="width:50%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK PROFILE -->
+  <section id="work">
+    <div class="section-head">
+      <div><span class="label">02 · WORK PROFILE</span>
+        <h2>What I design.</h2>
+      </div>
+      <p>Creative output built to help clients grow their presence and communicate clearly.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <div class="num">01</div>
+        <h4>Posters</h4>
+        <p>Eye-catching posters for events, campaigns and promotions, built to hold attention at a glance.</p>
+      </div>
+      <div class="service">
+        <div class="num">02</div>
+        <h4>Banners</h4>
+        <p>Digital and print banners sized and styled for maximum impact wherever they run.</p>
+      </div>
+      <div class="service">
+        <div class="num">03</div>
+        <h4>Social Creatives</h4>
+        <p>On-brand social media graphics that keep a business's feed consistent and scroll-stopping.</p>
+      </div>
+      <div class="service">
+        <div class="num">04</div>
+        <h4>Branding</h4>
+        <p>Identity pieces — marks, colour, type — that help a business look and feel like itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-head">
+      <div><span class="label">03 · SELECTED WORK</span>
+        <h2>Portfolio</h2>
+      </div>
+      <p>A set of sample pieces in the studio's style — swap in your own project shots any time.</p>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="card">
+        <img class="art" src="images/poster-1.jpeg" alt="Echo Fest poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-2.jpeg" alt="Solstice Sale banner"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-3.jpeg" alt="Nimbus Studio brand mark"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-4.jpeg" alt="Weekend Drop social creative"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-5.jpeg" alt="Grain and Co identity"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-6.jpeg" alt="Night Market poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-7.jpeg" alt="Cipher Records poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-8.jpeg" alt="Halo Skate Co brand mark"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-9.jpeg" alt="Monsoon Meet banner"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-10.jpeg" alt="Field Notes social creative"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-11.jpeg" alt="Kiln and Clay identity"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-12.jpeg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-13.jpeg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-14.jpeg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div> 
+      <div class="card">
+        <img class="art" src="images/poster-15.jpeg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-16.jpeg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-17.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-18.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-19.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-20.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-21.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-22.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-23.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      <div class="card">
+        <img class="art" src="images/poster-24.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div><div class="card">
+        <img class="art" src="images/poster-25.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div><div class="card">
+        <img class="art" src="images/poster-26.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div><div class="card">
+        <img class="art" src="images/poster-27.jpg" alt="Open Air Cinema poster"
+          onerror="this.closest('.card').classList.add('img-missing')">
+        <div class="caption">
+
+        </div>
+      </div>
+      
+
+
+
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CONTACT -->
+  <section id="contact">
+    <div class="section-head">
+      <div><span class="label">04 · BACKGROUND & CONTACT</span>
+        <h2>Let's talk.</h2>
+      </div>
+      <p>Open to freelance projects, brand work, and full-time opportunities.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="edu-item ticks" style="padding-left:16px;">
+          <div class="yr">EDU</div>
+          <div>
+            <h4>Vivekanandha College</h4>
+            <p>Higher Secondary / Undergraduate Studies</p>
+          </div>
+        </div>
+        <div class="edu-item" style="padding-left:16px;">
+          <div class="yr">EDU</div>
+          <div>
+            <h4>Indian National High School</h4>
+            <p>Secondary Education</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-card ticks">
+        <div class="contact-row"><span class="k">Phone</span><span class="v"><a href="tel:+919611934940">+91 96119
+              34940</a></span></div>
+        <div class="contact-row"><span class="k">Email</span><span class="v"><a
+              href="mailto:sagarsaju9437@gmail.com">sagarsaju9437@gmail.com</a></span></div>
+        <div class="contact-row"><span class="k">Experience</span><span class="v">2 Years</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="mono">© 2026 SAGAR R — GRAPHIC DESIGNER</span>
+    <span class="mono">BUILT WITH CARE FOR COLOUR &amp; TYPE</span>
+  </footer>
+
+
+
+</body>
+
+</html>
